@@ -1,60 +1,32 @@
-# New Bark Town Mods
+# A city built from my year of code
 
-The site at <https://jramiresbrito.github.io> that lists my Gen1Recomp mods.
+[jramiresbrito.github.io](https://jramiresbrito.github.io) and the banner of [my GitHub profile](https://github.com/jramiresbrito) are the same pixel street in Belo Horizonte, drawn from public data.
 
-## Adding a mod
+![The city at night](city-night.svg)
 
-Tag the mod's repository with **both** topics:
-
-    gen1recomp    mod
-
-That is the whole procedure. Nothing in this repository has to be edited.
-Within six hours the card appears, with its name, version and supported
-games read from the mod's own `manifest.json`.
-
-Want it live immediately? Actions -> **Refresh mod list** -> Run workflow.
-
-## Adding a picture to a card
-
-Drop an image at `shots/<repo-name>.png` — for example
-`shots/unown-caught-mark.png`. That is the whole procedure: the card picks it
-up on the next build, and a mod with no shot renders exactly as before.
-
-`.gif` and `.jpg` work too. Keep them small and at their native pixel size;
-the card draws them with `image-rendering: pixelated`, so a screenshot taken
-straight from the game stays crisp instead of being smoothed.
-
-## What decides whether a mod is listed
-
-`scripts/build_index.py`, in `wanted()`:
-
-| Condition | Result |
+| In the picture | What it is |
 |---|---|
-| tagged `gen1recomp` **and** `mod` | listed |
-| tagged only one of them | not listed |
-| private, or archived | not listed |
-| tagged `no-site` | not listed, without untagging it |
+| A building | One week of my last year on GitHub. A busier week is taller. |
+| The lit floors at the top | The days of that week with work on them. |
+| The shops | Doors to my work. On the profile, each shop is its own image with its own link. |
+| The light board | The titles of my newest articles, read from the RSS feed of [joaoramires.xyz](https://joaoramires.xyz/writing/). |
+| The guest tower | One window for each visitor who [asked for one](https://github.com/jramiresbrito/jramiresbrito.github.io/issues/new?template=window.md&title=Light+my+window). |
+| The church, the obelisk, the orange phone booth | São Francisco de Assis in Pampulha, the Pirulito of Praça Sete and an orelhão. |
 
-The repository **name** is never consulted, so a mod can be called anything.
+## How it works
 
-## Where each field comes from
+`scripts/city.py` has no dependencies. It reads the contribution calendar that every visitor of my profile sees, without a token, and draws the city as rectangles grouped by color. It writes the whole picture, the pieces for the profile (`profile/`), and the city inside `index.html`. The same data always gives the same city.
 
-| Shown | Source |
-|---|---|
-| Name | `copy.json` override, else the mod's `manifest.json` `name`, else the repo name |
-| Version | the mod's `manifest.json` `version`, else its latest release tag |
-| GOLD / R/B/Y chips | the mod's `manifest.json` `games` (absent means Gen 1 only) |
-| Description | `copy.json` override, else the GitHub repo description |
+A README cannot run code, so the profile's street is cut into pieces. Each piece is an SVG with a night and a day version, and the widths add up to exactly 100%.
 
-`copy.json` is **optional polish, not the list.** A mod with no entry there is
-still listed in full, using its GitHub description. Add an entry only when a
-card deserves better words than one line of description. Overrides may contain
-HTML; GitHub descriptions are escaped.
+GitHub Actions rebuilds everything every six hours, and when a visitor asks for a window. If GitHub or the feed does not answer, the last saved data stays.
 
-## Running it locally
+```bash
+python3 scripts/test_city.py        # offline tests
+python3 scripts/city.py             # read the data and draw
+python3 scripts/city.py --offline   # draw again from the saved data
+```
 
-    python3 scripts/test_build.py     # offline, no token needed
-    python3 scripts/build_index.py    # hits the GitHub API
+To make your own, change `USER`, `FEED`, `SHOPS` and the words on the sign in `scripts/city.py`.
 
-Everything the builder writes sits between the `MODS:START` / `MODS:END`
-markers in `index.html`. The rest of that file is hand-authored.
+My Pokémon Gold mods moved to [mods.joaoramires.xyz](https://mods.joaoramires.xyz).
